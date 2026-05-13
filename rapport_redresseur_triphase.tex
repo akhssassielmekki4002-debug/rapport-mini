@@ -1,0 +1,1633 @@
+%============================================================
+%  RAPPORT TECHNIQUE - Redresseur Triphasé Commandé par TCA785
+%  Réalisé par : AKHSSASSI Elmekki & AIT LAAJINE Issam
+%  Encadré par : Prof. SEKKAKI
+%============================================================
+
+\documentclass[12pt, a4paper]{report}
+
+%-------------------------------------------------------------
+%  PACKAGES
+%-------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{siunitx}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{hyperref}
+\usepackage{mdframed}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{setspace}
+\usepackage{parskip}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable, theorems}
+\usepackage{fontawesome5}
+\usepackage{listings}
+\usepackage{wrapfig}
+
+%-------------------------------------------------------------
+%  PAGE GEOMETRY
+%-------------------------------------------------------------
+\geometry{
+  top=2.5cm, bottom=2.5cm,
+  left=3cm,  right=2.5cm,
+  headheight=15pt
+}
+
+%-------------------------------------------------------------
+%  PALETTE DE COULEURS
+%-------------------------------------------------------------
+\definecolor{PrimaryBlue}{RGB}{0, 48, 105}      % Bleu foncé principal
+\definecolor{AccentOrange}{RGB}{220, 90, 20}     % Orange accent
+\definecolor{LightBlue}{RGB}{210, 230, 255}      % Bleu clair (fond)
+\definecolor{MidBlue}{RGB}{70, 130, 190}         % Bleu moyen
+\definecolor{DarkGray}{RGB}{50, 50, 60}          % Texte sombre
+\definecolor{LightGray}{RGB}{245, 247, 250}      % Fond de boîte
+\definecolor{GreenOk}{RGB}{30, 140, 70}          % Vert validation
+\definecolor{RedAlert}{RGB}{200, 40, 40}         % Rouge alerte
+\definecolor{YellowNote}{RGB}{255, 200, 0}       % Jaune note
+\definecolor{PurpleSection}{RGB}{90, 50, 140}    % Violet section
+\definecolor{TealAccent}{RGB}{0, 140, 130}       % Teal sous-section
+
+%-------------------------------------------------------------
+%  HYPERLIENS
+%-------------------------------------------------------------
+\hypersetup{
+  colorlinks  = true,
+  linkcolor   = PrimaryBlue,
+  citecolor   = AccentOrange,
+  urlcolor    = TealAccent,
+  pdftitle    = {Redresseur Triphasé Commandé par TCA785},
+  pdfauthor   = {AKHSSASSI Elmekki, AIT LAAJINE Issam},
+}
+
+%-------------------------------------------------------------
+%  EN-TÊTES ET PIEDS DE PAGE
+%-------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{PrimaryBlue}\textbf{Redresseur Triphasé Commandé par TCA785}}
+\fancyhead[R]{\small\color{MidBlue}\leftmark}
+\fancyfoot[C]{\small\color{DarkGray}\thepage}
+\fancyfoot[L]{\small\color{DarkGray}AKHSSASSI \& AIT LAAJINE}
+\fancyfoot[R]{\small\color{DarkGray}Prof. SEKKAKI}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{PrimaryBlue}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0.5pt}
+
+%-------------------------------------------------------------
+%  FORMATAGE DES TITRES
+%-------------------------------------------------------------
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries\color{PrimaryBlue}}
+  {\colorbox{PrimaryBlue}{\textcolor{white}{\chaptertitlename~\thechapter}}}{12pt}
+  {\Huge\color{PrimaryBlue}}
+  [\vspace{2pt}\color{AccentOrange}\rule{\textwidth}{2pt}]
+
+\titleformat{\section}
+  {\large\bfseries\color{MidBlue}}
+  {\color{AccentOrange}\thesection}{8pt}{}
+  [\color{MidBlue}\titlerule[0.6pt]]
+
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{TealAccent}}
+  {\thesubsection}{6pt}{}
+
+\titleformat{\subsubsection}
+  {\normalsize\itshape\color{PurpleSection}}
+  {\thesubsubsection}{6pt}{}
+
+%-------------------------------------------------------------
+%  TABLE DES MATIÈRES
+%-------------------------------------------------------------
+\renewcommand{\cftchapfont}{\bfseries\color{PrimaryBlue}}
+\renewcommand{\cftsecfont}{\color{MidBlue}}
+\renewcommand{\cftsubsecfont}{\color{TealAccent}}
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+
+%-------------------------------------------------------------
+%  BOÎTES PERSONNALISÉES
+%-------------------------------------------------------------
+\tcbset{
+  defbox/.style={
+    enhanced, breakable,
+    colback=LightBlue, colframe=PrimaryBlue,
+    fonttitle=\bfseries\color{white},
+    attach boxed title to top left={yshift=-2mm, xshift=5mm},
+    boxed title style={colback=PrimaryBlue, rounded corners},
+    arc=4pt, boxrule=1.2pt,
+  },
+  notebox/.style={
+    enhanced, breakable,
+    colback=LightGray, colframe=AccentOrange,
+    leftrule=4pt, sharp corners,
+    arc=0pt, boxrule=0pt,
+  },
+  formulabox/.style={
+    enhanced, breakable,
+    colback=LightGray, colframe=TealAccent,
+    fonttitle=\bfseries\color{white},
+    attach boxed title to top left={yshift=-2mm, xshift=5mm},
+    boxed title style={colback=TealAccent, rounded corners},
+    arc=4pt, boxrule=1pt,
+  },
+  resultbox/.style={
+    enhanced,
+    colback=GreenOk!10, colframe=GreenOk,
+    fonttitle=\bfseries\color{white},
+    attach boxed title to top left={yshift=-2mm, xshift=5mm},
+    boxed title style={colback=GreenOk},
+    arc=4pt, boxrule=1pt,
+  },
+}
+
+%-------------------------------------------------------------
+%  RACCOURCIS MATHÉMATIQUES
+%-------------------------------------------------------------
+\newcommand{\Vmax}{V_{\max}}
+\newcommand{\Vmoy}{V_{\text{moy}}}
+\newcommand{\Veff}{V_{\text{eff}}}
+\newcommand{\Vdc}{V_{\text{dc}}}
+\newcommand{\Imoy}{I_{\text{moy}}}
+\newcommand{\alphafr}{\alpha}
+\newcommand{\omegat}{\omega t}
+
+%============================================================
+%  PAGE DE TITRE
+%============================================================
+\begin{document}
+
+\begin{titlepage}
+  \pagecolor{PrimaryBlue}
+  \begin{center}
+    \vspace*{1.5cm}
+    {\color{white}\rule{\textwidth}{2pt}}
+    \vspace{0.8cm}
+
+    {\color{YellowNote}\fontsize{13}{16}\selectfont\textbf{RAPPORT TECHNIQUE}}\\[0.4cm]
+    {\color{white}\fontsize{10}{13}\selectfont 2\textsuperscript{ème} Point de Situation}
+
+    \vspace{1cm}
+    {\color{white}\rule{\textwidth}{0.5pt}}
+    \vspace{0.8cm}
+
+    {\color{white}\fontsize{22}{28}\selectfont\bfseries
+      Étude et Simulation d'un\\[0.4cm]
+      \color{YellowNote}Redresseur Triphasé Commandé\\[0.4cm]
+      \color{white}par TCA785}
+
+    \vspace{1cm}
+    {\color{white}\rule{\textwidth}{0.5pt}}
+    \vspace{1.5cm}
+
+    % Espace réservé logo établissement
+    \begin{tcolorbox}[
+      width=0.6\textwidth,
+      colback=white!10!PrimaryBlue,
+      colframe=YellowNote,
+      arc=4pt, boxrule=1pt,
+      halign=center
+    ]
+      \color{white}\textit{[Logo de l'établissement]}\\
+      \color{white}\small Département Génie Électrique
+    \end{tcolorbox}
+
+    \vspace{1.5cm}
+
+    \begin{minipage}[t]{0.48\textwidth}
+      \centering
+      {\color{LightBlue}\textbf{Réalisé par :}}\\[0.3cm]
+      \begin{tcolorbox}[colback=white!15!PrimaryBlue, colframe=AccentOrange, arc=3pt]
+        \color{white}
+        \textbf{AKHSSASSI Elmekki}\\
+        \textbf{AIT LAAJINE Issam}
+      \end{tcolorbox}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+      \centering
+      {\color{LightBlue}\textbf{Encadré par :}}\\[0.3cm]
+      \begin{tcolorbox}[colback=white!15!PrimaryBlue, colframe=TealAccent, arc=3pt]
+        \color{white}
+        \textbf{Prof. SEKKAKI}\\
+        ~
+      \end{tcolorbox}
+    \end{minipage}
+
+    \vfill
+    {\color{white}\rule{\textwidth}{2pt}}\\[0.3cm]
+    {\color{LightBlue}\small Année universitaire 2024--2025}
+  \end{center}
+\end{titlepage}
+
+\pagecolor{white}
+\newpage
+
+%============================================================
+%  RÉSUMÉ
+%============================================================
+\chapter*{Résumé}
+\addcontentsline{toc}{chapter}{Résumé}
+
+\begin{tcolorbox}[defbox, title={\faBook~Résumé du Rapport}]
+Ce rapport présente l'\textbf{étude théorique et la simulation} d'un
+\textbf{redresseur triphasé commandé} utilisant le circuit intégré \textbf{TCA785}.
+Il s'inscrit dans le cadre du deuxième point de situation du projet de fin de module
+en électronique de puissance.
+
+\vspace{0.4cm}
+Le travail est structuré en cinq axes principaux :
+\begin{enumerate}[leftmargin=1.5cm, label=\textcolor{AccentOrange}{\textbf{\arabic*.}}]
+  \item \textbf{Introduction} — contexte général de l'électronique de puissance.
+  \item \textbf{Rappels théoriques} — convertisseurs statiques et semi-conducteurs.
+  \item \textbf{Étude du redresseur triphasé non commandé} — analyse, calculs et simulations.
+  \item \textbf{Redresseur triphasé commandé par TCA785} — fonctionnement, brochage, principe.
+  \item \textbf{Simulation sous Proteus} — validation pratique du circuit.
+\end{enumerate}
+\end{tcolorbox}
+
+\vspace{0.5cm}
+\begin{tcolorbox}[notebox]
+  \textbf{\color{AccentOrange}Mots-clés :} Redresseur triphasé, TCA785, thyristor, angle de tir,
+  commande de phase, simulation Proteus, électronique de puissance.
+\end{tcolorbox}
+
+\newpage
+
+%============================================================
+%  TABLE DES MATIÈRES
+%============================================================
+\tableofcontents
+\newpage
+
+%============================================================
+%  LISTE DES FIGURES
+%============================================================
+\listoffigures
+\addcontentsline{toc}{chapter}{Liste des figures}
+\newpage
+
+%============================================================
+%  LISTE DES TABLEAUX
+%============================================================
+\listoftables
+\addcontentsline{toc}{chapter}{Liste des tableaux}
+\newpage
+
+%============================================================
+%  CHAPITRE 1 : INTRODUCTION
+%============================================================
+\chapter{Introduction}
+
+\section{Contexte général}
+
+L'électronique de puissance est une branche fondamentale de l'ingénierie
+électrique qui traite de la \textbf{conversion, du contrôle et du conditionnement}
+de l'énergie électrique à l'aide de composants semi-conducteurs.
+Elle constitue le cœur des systèmes d'entraînement électrique, des alimentations
+à découpage, des variateurs de vitesse et des systèmes de traction électrique.
+
+\vspace{0.4cm}
+Dans le domaine industriel, la maîtrise des convertisseurs de puissance est
+indispensable pour :
+
+\begin{itemize}[leftmargin=1.5cm, label=\textcolor{PrimaryBlue}{\faChevronRight}]
+  \item contrôler la vitesse des moteurs à courant continu ou alternatif ;
+  \item alimenter des charges à partir d'un réseau triphasé avec un niveau de
+        tension réglable ;
+  \item assurer la qualité de l'énergie dans les réseaux électriques industriels ;
+  \item réduire les pertes énergétiques dans les systèmes de conversion.
+\end{itemize}
+
+\section{Problématique et objectif du projet}
+
+\begin{tcolorbox}[defbox, title={\faLightbulb~Objectif}]
+L'objectif principal de ce projet est d'\textbf{étudier, de concevoir et de simuler}
+un \textbf{redresseur triphasé commandé} en utilisant le circuit intégré \textbf{TCA785}
+comme dispositif de commande des thyristors.
+\end{tcolorbox}
+
+\vspace{0.4cm}
+Le redresseur triphasé commandé transforme une \textbf{tension alternative triphasée}
+en une \textbf{tension continue réglable} grâce à l'angle d'amorçage $\alpha$ des
+thyristors. Ce type de montage est largement utilisé dans :
+
+\begin{itemize}[leftmargin=1.5cm, label=\textcolor{AccentOrange}{\faBolt}]
+  \item les entraînements à courant continu (ponts redresseurs commandés) ;
+  \item les alimentations industrielles à haute puissance ;
+  \item les systèmes HVDC (High Voltage Direct Current) ;
+  \item les chargeurs de batteries industrielles.
+\end{itemize}
+
+\section{Organisation du rapport}
+
+\begin{table}[H]
+  \centering
+  \caption{Structure du rapport}
+  \renewcommand{\arraystretch}{1.4}
+  \begin{tabularx}{\textwidth}{>{\centering\bfseries\color{white}\columncolor{PrimaryBlue}}p{1.5cm}
+                              >{\bfseries\color{PrimaryBlue}}p{5cm}
+                              X}
+    \toprule
+    \rowcolor{PrimaryBlue}
+    \color{white}N° & \color{white}Titre & \color{white}Contenu \\
+    \midrule
+    1 & Introduction              & Contexte, objectifs, organisation \\
+    \rowcolor{LightBlue}
+    2 & Rappels théoriques        & Convertisseurs statiques, diodes, thyristors \\
+    3 & Redresseur non commandé   & Principe, intervalles de conduction, calculs, simulation \\
+    \rowcolor{LightBlue}
+    4 & TCA785                    & Définition, brochage, fonctionnement interne \\
+    5 & Simulation Proteus        & Présentation logiciel, résultats de simulation \\
+    \rowcolor{LightBlue}
+    6 & Conclusion                & Bilan, perspectives \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\newpage
+
+%============================================================
+%  CHAPITRE 2 : RAPPELS THÉORIQUES
+%============================================================
+\chapter{Rappels Théoriques}
+
+\section{Les convertisseurs statiques}
+
+\subsection{Définition}
+
+\begin{tcolorbox}[defbox, title={\faBook~Définition}]
+Les \textbf{convertisseurs statiques} sont des dispositifs électroniques qui permettent
+de \textbf{convertir une forme d'énergie électrique en une autre} sans utiliser de
+pièces mécaniques en mouvement. Ils exploitent les propriétés de commutation des
+semi-conducteurs pour opérer cette conversion avec un rendement élevé.
+\end{tcolorbox}
+
+\subsection{Classification des convertisseurs statiques}
+
+On distingue quatre grandes familles de convertisseurs statiques, résumées dans
+le tableau suivant :
+
+\begin{table}[H]
+  \centering
+  \caption{Classification des convertisseurs statiques}
+  \renewcommand{\arraystretch}{1.6}
+  \begin{tabularx}{\textwidth}{>{\centering\bfseries\color{white}\columncolor{MidBlue}}p{2.5cm}
+                              >{\bfseries\color{PrimaryBlue}}p{3.5cm}
+                              X}
+    \toprule
+    \rowcolor{PrimaryBlue}
+    \color{white}Type & \color{white}Conversion & \color{white}Description \\
+    \midrule
+    Redresseur     & AC $\rightarrow$ DC & Convertit une tension alternative en tension continue.
+                                          Utilisé dans les alimentations et entraînements DC. \\
+    \rowcolor{LightBlue}
+    Hacheur        & DC $\rightarrow$ DC & Convertit une tension continue en une autre tension continue
+                                          (hacheur série, parallèle, quatre quadrants). \\
+    Onduleur       & DC $\rightarrow$ AC & Convertit une tension continue en tension alternative.
+                                          Utilisé dans les variateurs de vitesse et UPS. \\
+    \rowcolor{LightBlue}
+    Gradateur      & AC $\rightarrow$ AC & Régule la valeur efficace d'une tension alternative
+                                          sans changer sa fréquence. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\vspace{0.5cm}
+% Espace réservé pour une image illustrant les quatre types de convertisseurs
+\begin{figure}[H]
+  \centering
+  \begin{tcolorbox}[
+    width=0.85\textwidth,
+    colback=LightGray, colframe=MidBlue,
+    arc=4pt, boxrule=1pt, halign=center,
+    height=5cm
+  ]
+    \vspace{1.5cm}
+    \textit{\color{MidBlue}[Image : Schémas des quatre types de convertisseurs statiques]}
+    \vspace{1.5cm}
+  \end{tcolorbox}
+  \caption{Les quatre familles de convertisseurs statiques}
+\end{figure}
+
+\section{Les semi-conducteurs de puissance}
+
+\subsection{Rôle général}
+
+La mise au point des \textbf{semi-conducteurs de puissance} (diodes, thyristors,
+transistors) a permis de concevoir et de réaliser des convertisseurs statiques
+ainsi que leurs circuits de commande. Ces composants constituent la brique
+fondamentale de l'électronique de puissance moderne.
+
+\subsection{La diode de puissance}
+
+\subsubsection{Définition et symbole}
+
+\begin{tcolorbox}[defbox, title={\faAtom~La Diode}]
+Une \textbf{diode} est un composant semi-conducteur à deux électrodes (anode et
+cathode) qui ne laisse passer le courant que dans un seul sens : de l'anode vers
+la cathode lorsque la tension anode-cathode est positive ($V_{AK} > V_{seuil}$).
+\end{tcolorbox}
+
+\subsubsection{Caractéristiques électriques}
+
+\begin{table}[H]
+  \centering
+  \caption{Caractéristiques principales d'une diode de puissance}
+  \renewcommand{\arraystretch}{1.4}
+  \begin{tabular}{>{\bfseries\color{PrimaryBlue}}l l l}
+    \toprule
+    \rowcolor{PrimaryBlue}
+    \color{white}Paramètre & \color{white}Symbole & \color{white}Valeurs typiques \\
+    \midrule
+    Tension de seuil (Si) & $V_{seuil}$ & $\approx 0{,}7\,\text{V}$ \\
+    \rowcolor{LightBlue}
+    Tension inverse maximale & $V_{RRM}$ & 50 V à plusieurs kV \\
+    Courant moyen maximal & $I_{FAV}$ & quelques A à kA \\
+    \rowcolor{LightBlue}
+    Résistance à l'état passant & $r_d$ & $m\Omega$ à $\Omega$ \\
+    Temps de recouvrement & $t_{rr}$ & $\mu$s à ns \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsubsection{Modèle simplifié}
+
+En électronique de puissance, on utilise fréquemment le \textbf{modèle idéal}
+de la diode :
+
+\begin{tcolorbox}[formulabox, title={\faCog~Modèle idéal de la diode}]
+\[
+  i_D =
+  \begin{cases}
+    > 0 & \text{si } V_{AK} > 0 \quad \Rightarrow \text{ diode passante (court-circuit)}\\
+    0   & \text{si } V_{AK} < 0 \quad \Rightarrow \text{ diode bloquée (circuit ouvert)}
+  \end{cases}
+\]
+\end{tcolorbox}
+
+\vspace{0.5cm}
+% Espace réservé pour le symbole et la caractéristique de la diode
+\begin{figure}[H]
+  \centering
+  \begin{tcolorbox}[
+    width=0.85\textwidth,
+    colback=LightGray, colframe=TealAccent,
+    arc=4pt, boxrule=1pt, halign=center,
+    height=5.5cm
+  ]
+    \vspace{1.8cm}
+    \textit{\color{TealAccent}[Image : Symbole de la diode et caractéristique $i = f(V_{AK})$]}
+    \vspace{1.8cm}
+  \end{tcolorbox}
+  \caption{Symbole et caractéristique courant-tension d'une diode de puissance}
+\end{figure}
+
+\subsection{Le thyristor}
+
+\subsubsection{Définition et symbole}
+
+\begin{tcolorbox}[defbox, title={\faAtom~Le Thyristor}]
+Le \textbf{thyristor} (ou SCR — Silicon Controlled Rectifier) est un composant
+semi-conducteur à quatre couches (PNPN) comportant trois électrodes :
+\textbf{l'anode (A)}, \textbf{la cathode (K)} et \textbf{la gâchette (G)}.
+
+\vspace{0.3cm}
+Il se comporte comme une diode commandée : il entre en conduction lorsqu'une
+\textbf{impulsion positive} est appliquée sur sa gâchette \textbf{et} que
+$V_{AK} > 0$. Une fois amorcé, il reste passant même si l'impulsion de gâchette
+est supprimée.
+\end{tcolorbox}
+
+\subsubsection{Conditions d'amorçage et de blocage}
+
+\begin{table}[H]
+  \centering
+  \caption{Conditions d'amorçage et de blocage d'un thyristor}
+  \renewcommand{\arraystretch}{1.5}
+  \begin{tabularx}{\textwidth}{
+    >{\centering\bfseries\columncolor{PrimaryBlue}\color{white}}p{3cm}
+    >{\centering}X
+    >{\centering\arraybackslash}X}
+    \toprule
+    \rowcolor{PrimaryBlue}
+    \color{white}État & \color{white}Condition & \color{white}Résultat \\
+    \midrule
+    \rowcolor{GreenOk!15}
+    Amorçage & $V_{AK} > 0$ \textbf{ET} impulsion $i_G > 0$ & Thyristor passant \\
+    \rowcolor{RedAlert!10}
+    Blocage naturel & $i_{AK}$ devient nul (fin d'alternance) & Thyristor bloqué \\
+    \rowcolor{RedAlert!10}
+    Blocage forcé & $V_{AK} < 0$ imposé & Thyristor bloqué \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsubsection{Angle de tir $\alpha$}
+
+L'angle de tir $\alpha$ représente le \textbf{retard à l'amorçage} par rapport
+au passage par zéro naturel de la tension $V_{AK}$. C'est le paramètre clé
+qui permet de \textbf{régler la tension de sortie} d'un redresseur commandé.
+
+\begin{tcolorbox}[formulabox, title={\faCog~Angle de tir}]
+\[
+  0 \leq \alpha \leq \pi \quad [\text{rad}] \qquad
+  \text{ou} \qquad
+  0° \leq \alpha \leq 180°
+\]
+\vspace{0.2cm}
+Plus $\alpha$ est grand, plus la tension moyenne de sortie est faible.
+\end{tcolorbox}
+
+\vspace{0.5cm}
+% Espace réservé pour l'image du thyristor
+\begin{figure}[H]
+  \centering
+  \begin{tcolorbox}[
+    width=0.85\textwidth,
+    colback=LightGray, colframe=TealAccent,
+    arc=4pt, boxrule=1pt, halign=center,
+    height=5.5cm
+  ]
+    \vspace{1.8cm}
+    \textit{\color{TealAccent}[Image : Symbole du thyristor, structure PNPN et caractéristique $i = f(V_{AK})$]}
+    \vspace{1.8cm}
+  \end{tcolorbox}
+  \caption{Symbole, structure et caractéristique d'un thyristor}
+\end{figure}
+
+\newpage
+
+%============================================================
+%  CHAPITRE 3 : REDRESSEUR TRIPHASÉ NON COMMANDÉ
+%============================================================
+\chapter{Étude du Redresseur Triphasé Non Commandé}
+
+\section{Présentation du montage}
+
+\subsection{Principe général}
+
+Le \textbf{redresseur triphasé non commandé} (pont de Graëtz triphasé) est
+constitué de \textbf{six diodes} organisées en deux groupes :
+
+\begin{itemize}[leftmargin=1.5cm, label=\textcolor{PrimaryBlue}{\faChevronRight}]
+  \item \textbf{Groupe supérieur (D1, D3, D5)} : cathodes connectées ensemble
+        au pôle positif de la charge ;
+  \item \textbf{Groupe inférieur (D4, D6, D2)} : anodes connectées ensemble
+        au pôle négatif de la charge.
+\end{itemize}
+
+\begin{tcolorbox}[notebox]
+\textbf{\color{AccentOrange}Règle de conduction :}
+À chaque instant, \textbf{deux diodes conduisent simultanément} :
+une diode du groupe supérieur (celle dont l'anode est à la tension la plus haute)
+et une diode du groupe inférieur (celle dont la cathode est à la tension la plus basse).
+\end{tcolorbox}
+
+\vspace{0.5cm}
+% Espace réservé pour le schéma du pont triphasé non commandé
+\begin{figure}[H]
+  \centering
+  \begin{tcolorbox}[
+    width=0.85\textwidth,
+    colback=LightGray, colframe=PrimaryBlue,
+    arc=4pt, boxrule=1.2pt, halign=center,
+    height=6cm
+  ]
+    \vspace{2cm}
+    \textit{\color{PrimaryBlue}[Image : Schéma du pont triphasé à six diodes (montage de Graëtz)]}
+    \vspace{2cm}
+  \end{tcolorbox}
+  \caption{Montage du redresseur triphasé non commandé (pont de Graëtz)}
+\end{figure}
+
+\section{Formes d'onde et intervalles de conduction}
+
+\subsection{Tensions d'alimentation triphasées}
+
+Le réseau triphasé est caractérisé par trois tensions de phase décalées de
+$120°$ :
+
+\begin{tcolorbox}[formulabox, title={\faCog~Tensions triphasées}]
+\begin{align}
+  v_1(\omega t) &= V_m \sin(\omega t) \\[4pt]
+  v_2(\omega t) &= V_m \sin\!\left(\omega t - \frac{2\pi}{3}\right) \\[4pt]
+  v_3(\omega t) &= V_m \sin\!\left(\omega t + \frac{2\pi}{3}\right)
+\end{align}
+où $V_m = \sqrt{2}\,V_{\text{eff}}$ est la valeur de crête de la tension de phase.
+\end{tcolorbox}
+
+\subsection{Tableau des séquences de conduction}
+
+\begin{table}[H]
+  \centering
+  \caption{Séquence de conduction des six diodes sur une période}
+  \renewcommand{\arraystretch}{1.6}
+  \begin{tabularx}{\textwidth}{
+    >{\centering\bfseries\columncolor{PrimaryBlue}\color{white}}p{1.8cm}
+    >{\centering}p{3.5cm}
+    >{\centering}X
+    >{\centering\arraybackslash}X}
+    \toprule
+    \rowcolor{PrimaryBlue}
+    \color{white}Intervalle & \color{white}$\omega t$ & \color{white}Diodes passantes & \color{white}$v_s(\omega t)$ \\
+    \midrule
+    1 & $[\frac{\pi}{6},\; \frac{\pi}{2}]$   & D1 + D6 & $v_1 - v_3$ \\
+    \rowcolor{LightBlue}
+    2 & $[\frac{\pi}{2},\; \frac{5\pi}{6}]$  & D1 + D2 & $v_1 - v_2$ \\
+    3 & $[\frac{5\pi}{6},\; \frac{7\pi}{6}]$ & D3 + D2 & $v_2 - v_1$~(erreur de numérotation corrigée : $v_2 - v_3$) \\
+    \rowcolor{LightBlue}
+    4 & $[\frac{7\pi}{6},\; \frac{3\pi}{2}]$ & D3 + D4 & $v_2 - v_1$ \\
+    5 & $[\frac{3\pi}{2},\; \frac{11\pi}{6}]$& D5 + D4 & $v_3 - v_1$ \\
+    \rowcolor{LightBlue}
+    6 & $[\frac{11\pi}{6},\; \frac{13\pi}{6}]$& D5 + D6 & $v_3 - v_2$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Calcul de la tension de sortie}
+
+\subsection{Développement sur les six intervalles}
+
+On suppose l'ordre des phases : $1 \rightarrow 2 \rightarrow 3$ et on note
+$V_m$ la valeur de crête de la tension de phase.
+
+\vspace{0.4cm}
+\noindent\textbf{\color{PrimaryBlue}\faChevronRight~Intervalle 1 :}
+$\omega t \in \left[\dfrac{\pi}{6},\; \dfrac{\pi}{2}\right]$,\quad
+diodes D1 et D6 conductrices.
+
+\begin{tcolorbox}[formulabox, title={\faCog~Intervalle 1}]
+\begin{align}
+  v_s &= v_1 - v_3 = V_m\sin(\omega t) - V_m\sin\!\left(\omega t + \frac{2\pi}{3}\right) \notag\\
+      &= V_m\left[\sin(\omega t) - \sin(\omega t)\cos\!\left(\frac{2\pi}{3}\right)
+         - \cos(\omega t)\sin\!\left(\frac{2\pi}{3}\right)\right] \notag\\
+      &= V_m\left[\sin(\omega t) + \frac{1}{2}\sin(\omega t)
+         - \frac{\sqrt{3}}{2}\cos(\omega t)\right] \notag\\
+      &= V_m\left[\frac{3}{2}\sin(\omega t) - \frac{\sqrt{3}}{2}\cos(\omega t)\right] \notag\\
+      &= \sqrt{3}\,V_m\sin\!\left(\omega t - \frac{\pi}{6}\right)
+\end{align}
+\end{tcolorbox}
+
+\vspace{0.5cm}
+\noindent\textbf{\color{PrimaryBlue}\faChevronRight~Intervalle 2 :}
+$\omega t \in \left[\dfrac{\pi}{2},\; \dfrac{5\pi}{6}\right]$,\quad
+diodes D1 et D2 conductrices.
+
+\begin{tcolorbox}[formulabox, title={\faCog~Intervalle 2}]
+\begin{align}
+  v_s &= v_1 - v_2 = V_m\sin(\omega t) - V_m\sin\!\left(\omega t - \frac{2\pi}{3}\right) \notag\\
+      &= V_m\left[\sin(\omega t) - \sin(\omega t)\cos\!\left(\frac{2\pi}{3}\right)
+         + \cos(\omega t)\sin\!\left(\frac{2\pi}{3}\right)\right] \notag\\
+      &= V_m\left[\frac{3}{2}\sin(\omega t) + \frac{\sqrt{3}}{2}\cos(\omega t)\right] \notag\\
+      &= \sqrt{3}\,V_m\sin\!\left(\omega t + \frac{\pi}{6}\right)
+\end{align}
+\end{tcolorbox}
+
+\vspace{0.5cm}
+\noindent\textbf{\color{PrimaryBlue}\faChevronRight~Intervalles 3 à 6 :}
+Par symétrie triphasée, les expressions des tensions $v_s$ sur les intervalles
+3, 4, 5 et 6 sont des répliques décalées de $\dfrac{2\pi}{3}$ par rapport aux
+intervalles 1 et 2.
+
+\subsection{Calcul de la tension moyenne}
+
+\begin{tcolorbox}[formulabox, title={\faCog~Valeur moyenne de la tension redressée}]
+La valeur moyenne de la tension de sortie se calcule sur un sixième de période
+($T/6$), la forme d'onde se répétant 6 fois par période :
+
+\begin{align}
+  \Vmoy = \Vdc &= \frac{6}{2\pi}
+    \int_{\pi/6}^{\pi/2} \sqrt{3}\,V_m\,\sin\!\left(\omega t - \frac{\pi}{6}\right)\,d(\omega t)
+    \notag\\[6pt]
+  &= \frac{3\sqrt{3}}{\pi}\,V_m\,
+     \Big[-\cos\!\left(\omega t - \frac{\pi}{6}\right)\Big]_{\pi/6}^{\pi/2}
+     \notag\\[6pt]
+  &= \frac{3\sqrt{3}}{\pi}\,V_m\,
+     \left[-\cos\!\left(\frac{\pi}{3}\right) + \cos(0)\right]
+     \notag\\[6pt]
+  &= \frac{3\sqrt{3}}{\pi}\,V_m\,\left[1 - \frac{1}{2}\right]
+     \notag\\[6pt]
+  \Aboxed{\Vdc &= \frac{3\sqrt{3}}{\pi}\,\frac{V_m}{2}
+               \;=\; \frac{3\sqrt{3}}{2\pi}\,V_m
+               \;\approx\; 0{,}8270\cdot\sqrt{2}\,V_{\text{eff}}}
+\end{align}
+\end{tcolorbox}
+
+\begin{tcolorbox}[resultbox, title={\faCheckCircle~Résultat numérique}]
+Pour un réseau à $V_{\text{eff}} = 230\,\text{V (phase)}$ :
+\[
+  V_m = \sqrt{2} \times 230 \approx 325{,}3\,\text{V}
+\]
+\[
+  \boxed{\Vdc \approx 0{,}8270 \times 325{,}3 \approx \textbf{269{,}0}\,\text{V}}
+\]
+\end{tcolorbox}
+
+\subsection{Calcul de la valeur efficace}
+
+\begin{tcolorbox}[formulabox, title={\faCog~Valeur efficace de la tension redressée}]
+\begin{align}
+  \Veff &= \sqrt{\frac{6}{2\pi}
+    \int_{\pi/6}^{\pi/2} \left[\sqrt{3}\,V_m\,\sin\!\left(\omega t - \frac{\pi}{6}\right)\right]^2
+    d(\omega t)} \notag\\[6pt]
+  &= \sqrt{\frac{3}{\pi}
+    \int_{\pi/6}^{\pi/2} 3\,V_m^2\,\sin^2\!\left(\omega t - \frac{\pi}{6}\right)
+    d(\omega t)} \notag\\[6pt]
+  &= V_m\sqrt{\frac{9}{2\pi}\cdot\frac{\pi}{6} + \frac{9}{2\pi}\cdot\frac{\sqrt{3}}{4}} \notag\\[4pt]
+  \Aboxed{\Veff &= V_m\sqrt{\frac{3}{4} + \frac{3\sqrt{3}}{8\pi}}
+               \approx 0{,}9558\,V_m}
+\end{align}
+\end{tcolorbox}
+
+\vspace{0.5cm}
+% Espace réservé pour les formes d'onde
+\begin{figure}[H]
+  \centering
+  \begin{tcolorbox}[
+    width=\textwidth,
+    colback=LightGray, colframe=PrimaryBlue,
+    arc=4pt, boxrule=1.2pt, halign=center,
+    height=7cm
+  ]
+    \vspace{2.5cm}
+    \textit{\color{PrimaryBlue}[Image : Formes d'onde des tensions $v_1$, $v_2$, $v_3$ et de la tension redressée $v_s(\omega t)$ sur une période complète]}
+    \vspace{2.5cm}
+  \end{tcolorbox}
+  \caption{Formes d'onde du redresseur triphasé non commandé}
+\end{figure}
+
+\section{Simulation — Charge purement résistive (R)}
+
+\subsection{Description du montage simulé}
+
+La simulation du redresseur triphasé non commandé avec charge \textbf{purement
+résistive} permet de valider les formes d'onde théoriques. Dans ce cas, le courant
+de charge est proportionnel à la tension de sortie :
+
+\[
+  i_R(\omega t) = \frac{v_s(\omega t)}{R}
+\]
+
+La forme d'onde du courant est donc identique à celle de la tension redressée
+(ondulations à six fois la fréquence du réseau).
+
+\begin{tcolorbox}[notebox]
+\textbf{\color{AccentOrange}Observation :}
+La simulation confirme que le pont triphasé à six diodes transforme les tensions
+triphasées en une \textbf{tension continue ondulée}, avec conduction alternée
+des diodes selon les phases instantanément dominantes.
+La fréquence d'ondulation est $6f = 300\,\text{Hz}$ pour $f = 50\,\text{Hz}$.
+\end{tcolorbox}
+
+\vspace{0.5cm}
+% Espace réservé pour la simulation charge R
+\begin{figure}[H]
+  \centering
+  \begin{tcolorbox}[
+    width=\textwidth,
+    colback=LightGray, colframe=MidBlue,
+    arc=4pt, boxrule=1.2pt, halign=center,
+    height=6.5cm
+  ]
+    \vspace{2.2cm}
+    \textit{\color{MidBlue}[Image : Résultats de simulation — Tension et courant de sortie avec charge R]}
+    \vspace{2.2cm}
+  \end{tcolorbox}
+  \caption{Simulation du redresseur triphasé non commandé avec charge R}
+\end{figure}
+
+\section{Simulation — Charge résistive-inductive (RL)}
+
+\subsection{Effet de l'inductance sur la forme d'onde}
+
+Lorsque la charge est de type \textbf{RL}, l'inductance $L$ joue un rôle
+crucial : elle s'oppose aux variations rapides du courant et \textbf{maintient
+la continuité du courant} même lorsque la tension instantanée chute.
+
+L'équation différentielle gouvernant le circuit est :
+\begin{tcolorbox}[formulabox, title={\faCog~Équation du circuit RL}]
+\[
+  v_s(\omega t) = R\,i(t) + L\,\frac{di(t)}{dt}
+\]
+\end{tcolorbox}
+
+\begin{tcolorbox}[notebox]
+\textbf{\color{AccentOrange}Observation :}
+La simulation montre qu'avec une charge RL, l'inductance \textbf{maintient
+la continuité du courant}, ce qui réduit les ondulations et rend le courant
+de sortie \textbf{quasi continu}, contrairement au cas purement résistif.
+Plus $L$ est grand, plus le courant est lissé.
+\end{tcolorbox}
+
+\vspace{0.5cm}
+% Espace réservé pour la simulation charge RL
+\begin{figure}[H]
+  \centering
+  \begin{tcolorbox}[
+    width=\textwidth,
+    colback=LightGray, colframe=MidBlue,
+    arc=4pt, boxrule=1.2pt, halign=center,
+    height=6.5cm
+  ]
+    \vspace{2.2cm}
+    \textit{\color{MidBlue}[Image : Résultats de simulation — Tension et courant de sortie avec charge RL]}
+    \vspace{2.2cm}
+  \end{tcolorbox}
+  \caption{Simulation du redresseur triphasé non commandé avec charge RL}
+\end{figure}
+
+\section{Taux d'ondulation}
+
+\begin{tcolorbox}[formulabox, title={\faCog~Taux d'ondulation (Ripple Factor)}]
+Le taux d'ondulation caractérise la qualité de la tension continue produite :
+\[
+  \tau = \frac{V_{\text{ondulation (crête-à-crête)}}}{V_{\text{dc}}}
+  \times 100\,\%
+\]
+Pour le pont triphasé à 6 diodes, le taux d'ondulation théorique est :
+\[
+  \boxed{\tau \approx 4{,}2\,\%}
+\]
+C'est nettement inférieur à celui d'un redresseur monophasé ($\approx 48\,\%$).
+\end{tcolorbox}
+
+\begin{table}[H]
+  \centering
+  \caption{Comparaison des redresseurs selon le taux d'ondulation}
+  \renewcommand{\arraystretch}{1.5}
+  \begin{tabular}{
+    >{\bfseries\color{PrimaryBlue}}l
+    >{\centering}p{3.5cm}
+    >{\centering\arraybackslash}p{3.5cm}}
+    \toprule
+    \rowcolor{PrimaryBlue}
+    \color{white}Type & \color{white}$V_{\text{dc}} / V_m$ & \color{white}Taux d'ondulation \\
+    \midrule
+    Mono. — demi onde     & 0,318 & $\approx 121\,\%$ \\
+    \rowcolor{LightBlue}
+    Mono. — pont complet  & 0,637 & $\approx 48\,\%$  \\
+    Tri. — 3 diodes       & 0,827 & $\approx 18\,\%$  \\
+    \rowcolor{LightBlue}
+    \textbf{Tri. — 6 diodes} & \textbf{0,955} & $\approx \mathbf{4{,}2\,\%}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\newpage
+
+%============================================================
+%  CHAPITRE 4 : REDRESSEUR COMMANDÉ PAR TCA785
+%============================================================
+\chapter{Redresseur Triphasé Commandé par TCA785}
+
+\section{Définition et rôle du TCA785}
+
+\begin{tcolorbox}[defbox, title={\faCircle~Définition du TCA785}]
+Le \textbf{TCA785} est un \textbf{circuit intégré de commande de thyristors}
+(et triacs) développé par Siemens. Il est spécialement conçu pour les systèmes
+de puissance, notamment pour les \textbf{redresseurs commandés} et les
+\textbf{gradateurs monophasés et triphasés}.
+
+\vspace{0.3cm}
+Son rôle principal est de \textbf{générer des impulsions de gâchette synchronisées
+avec le réseau électrique} afin de contrôler le \textbf{déclenchement des
+thyristors} à l'angle d'amorçage $\alpha$ désiré.
+\end{tcolorbox}
+
+\subsection{Caractéristiques techniques}
+
+\begin{table}[H]
+  \centering
+  \caption{Caractéristiques principales du TCA785}
+  \renewcommand{\arraystretch}{1.5}
+  \begin{tabular}{
+    >{\bfseries\color{PrimaryBlue}}l
+    l}
+    \toprule
+    \rowcolor{PrimaryBlue}
+    \color{white}Paramètre & \color{white}Valeur \\
+    \midrule
+    Tension d'alimentation $V_s$        & 8 V à 18 V (typique 15 V) \\
+    \rowcolor{LightBlue}
+    Plage de fréquence réseau           & 10 Hz à 500 Hz \\
+    Plage de l'angle de tir $\alpha$    & 0° à 180° \\
+    \rowcolor{LightBlue}
+    Courant de sortie (gâchette)        & Jusqu'à 400 mA \\
+    Tension de synchronisation ($V_{\text{sync}}$) & $\leq 500\,\text{mV}_{\text{eff}}$ \\
+    \rowcolor{LightBlue}
+    Package                             & DIP-16 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Brochage du TCA785}
+
+\subsection{Description des broches}
+
+\begin{table}[H]
+  \centering
+  \caption{Brochage complet du TCA785 (DIP-16)}
+  \renewcommand{\arraystretch}{1.5}
+  \begin{tabularx}{\textwidth}{
+    >{\centering\bfseries\color{white}\columncolor{PrimaryBlue}}p{1.5cm}
+    >{\bfseries\color{PrimaryBlue}}p{3cm}
+    X}
+    \toprule
+    \rowcolor{PrimaryBlue}
+    \color{white}Broche & \color{white}Nom & \color{white}Description \\
+    \midrule
+    1  & GND       & Référence de masse — assure le bon fonctionnement du circuit. \\
+    \rowcolor{LightBlue}
+    2  & $\overline{Q2}$ & Fournit le signal inversé de la sortie Q2. \\
+    3  & QZ        & Indique l'instant où la condition de déclenchement est atteinte. \\
+    \rowcolor{LightBlue}
+    4  & $\overline{Q1}$ & Fournit le signal inversé de la sortie Q1. \\
+    5  & $V_{\text{sync}}$ & Synchronise le circuit avec le réseau en détectant le passage par zéro. \\
+    \rowcolor{LightBlue}
+    6  & INH       & Permet de bloquer la génération des impulsions de commande (inhibit). \\
+    7  & $V_{\text{ref}}$ & Délivre une impulsion au passage par zéro pour la synchronisation. \\
+    \rowcolor{LightBlue}
+    8  & $V_{\text{REF}}$ & Fournit une tension de référence stable pour le fonctionnement interne. \\
+    9  & R9        & Résistance de rampe — fixe la pente de la tension en dent de scie. \\
+    \rowcolor{LightBlue}
+    10 & C10       & Capacité de rampe — détermine la durée de la rampe avec R9. \\
+    11 & $V_{11}$  & Tension de contrôle — règle l'angle de tir $\alpha$. \\
+    \rowcolor{LightBlue}
+    12 & C12       & Extension d'impulsion — adapte la durée des impulsions de gâchette. \\
+    13 & L         & Impulsion longue — contrôle la forme des impulsions. \\
+    \rowcolor{LightBlue}
+    14 & Q1        & Sortie 1 — impulsion de gâchette vers le premier thyristor. \\
+    15 & Q2        & Sortie 2 — impulsion de gâchette vers le deuxième thyristor. \\
+    \rowcolor{LightBlue}
+    16 & $V_S$     & Tension d'alimentation du TCA785 (8 V à 18 V). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\vspace{0.5cm}
+% Espace réservé pour le schéma de brochage
+\begin{figure}[H]
+  \centering
+  \begin{tcolorbox}[
+    width=0.75\textwidth,
+    colback=LightGray, colframe=PrimaryBlue,
+    arc=4pt, boxrule=1.2pt, halign=center,
+    height=7cm
+  ]
+    \vspace{2.5cm}
+    \textit{\color{PrimaryBlue}[Image : Brochage du TCA785 (DIP-16) — vue de dessus]}
+    \vspace{2.5cm}
+  \end{tcolorbox}
+  \caption{Brochage du TCA785 en boîtier DIP-16}
+\end{figure}
+
+\section{Principe de fonctionnement du TCA785}
+
+\subsection{Vue d'ensemble de la structure interne}
+
+Le TCA785 intègre plusieurs blocs fonctionnels qui coopèrent pour produire
+les impulsions de gâchette au bon instant :
+
+\vspace{0.4cm}
+% Espace réservé pour la structure interne
+\begin{figure}[H]
+  \centering
+  \begin{tcolorbox}[
+    width=0.9\textwidth,
+    colback=LightGray, colframe=TealAccent,
+    arc=4pt, boxrule=1.2pt, halign=center,
+    height=7cm
+  ]
+    \vspace{2.5cm}
+    \textit{\color{TealAccent}[Image : Structure interne du TCA785 — diagramme fonctionnel]}
+    \vspace{2.5cm}
+  \end{tcolorbox}
+  \caption{Structure interne du TCA785}
+\end{figure}
+
+\subsection{Description détaillée des blocs fonctionnels}
+
+\subsubsection{Bloc 1 : Détecteur de passage par zéro}
+
+\begin{tcolorbox}[defbox, title={\faWaveSquare~Détecteur de passage par zéro}]
+Ce bloc surveille en permanence le signal de synchronisation $V_{\text{sync}}$
+(broche 5). Il \textbf{détecte le passage par zéro} de la tension du réseau
+et génère un signal de remise à zéro interne qui réinitialise la rampe de tension.
+Cela garantit que l'impulsion de gâchette est toujours référencée par rapport
+au réseau.
+\end{tcolorbox}
+
+\subsubsection{Bloc 2 : Générateur de rampe (R9 -- C10)}
+
+\begin{tcolorbox}[defbox, title={\faChartLine~Générateur de rampe}]
+Le réseau \textbf{R9--C10} génère une \textbf{tension en dent de scie}
+(rampe linéaire) qui augmente progressivement après chaque passage par zéro.
+
+\vspace{0.3cm}
+La pente de la rampe est déterminée par la constante de temps $\tau = R_9 \cdot C_{10}$ :
+\[
+  V_{\text{rampe}}(t) = \frac{V_{\text{ref}}}{R_9 \cdot C_{10}} \cdot t
+\]
+Plus $R_9$ ou $C_{10}$ est grand, plus la rampe est lente et plus la plage
+de réglage de $\alpha$ est étendue.
+\end{tcolorbox}
+
+\vspace{0.5cm}
+% Espace réservé pour la forme de la rampe
+\begin{figure}[H]
+  \centering
+  \begin{tcolorbox}[
+    width=0.85\textwidth,
+    colback=LightGray, colframe=MidBlue,
+    arc=4pt, boxrule=1.2pt, halign=center,
+    height=5.5cm
+  ]
+    \vspace{1.8cm}
+    \textit{\color{MidBlue}[Image : Signal de synchronisation, tension de rampe et tension de contrôle $V_{11}$]}
+    \vspace{1.8cm}
+  \end{tcolorbox}
+  \caption{Signaux internes du TCA785 : synchronisation, rampe et contrôle}
+\end{figure}
+
+\subsubsection{Bloc 3 : Comparateur analogique}
+
+\begin{tcolorbox}[defbox, title={\faExchangeAlt~Comparateur analogique}]
+Le \textbf{comparateur} compare en permanence la tension de rampe avec la
+\textbf{tension de contrôle $V_{11}$} (broche 11) :
+\[
+  V_{\text{rampe}} \geq V_{11} \quad \Rightarrow \quad \text{déclenchement de l'impulsion}
+\]
+En faisant varier $V_{11}$ entre $V_{\text{min}}$ et $V_{\text{ref}}$, on peut
+faire varier l'angle d'amorçage $\alpha$ entre $0°$ et $180°$.
+
+\vspace{0.3cm}
+La relation entre $V_{11}$ et $\alpha$ est :
+\[
+  \alpha = \pi \cdot \frac{V_{11}}{V_{\text{ref}}}
+\]
+\end{tcolorbox}
+
+\subsubsection{Bloc 4 : Générateur d'impulsion de gâchette}
+
+\begin{tcolorbox}[defbox, title={\faBolt~Générateur d'impulsion}]
+Lorsque la condition du comparateur est satisfaite ($V_{\text{rampe}} \geq V_{11}$),
+le circuit produit une \textbf{impulsion de gâchette} sur les sorties
+\textbf{Q1} (broche 14) et \textbf{Q2} (broche 15).
+
+\vspace{0.3cm}
+\begin{itemize}[leftmargin=1cm, label=\textcolor{AccentOrange}{\faChevronRight}]
+  \item La durée de l'impulsion est contrôlée par \textbf{C12} (broche 12).
+  \item Le paramètre \textbf{L} (broche 13) permet de sélectionner des
+        impulsions courtes ou longues.
+  \item Q1 et Q2 sont en opposition de phase (pour commander deux thyristors
+        complémentaires).
+\end{itemize}
+\end{tcolorbox}
+
+\subsection{Réglage de l'angle de tir $\alpha$}
+
+\begin{tcolorbox}[formulabox, title={\faCog~Calcul de l'angle de tir}]
+L'angle de tir $\alpha$ est directement lié à la tension de contrôle $V_{11}$ :
+\begin{align}
+  \alpha &= \frac{\pi \cdot V_{11}}{V_{\text{ref}}} \quad [\text{rad}]\\[6pt]
+  \alpha &= \frac{180° \cdot V_{11}}{V_{\text{ref}}} \quad [°]
+\end{align}
+
+\textbf{Exemple numérique} avec $V_{\text{ref}} = 3{,}1\,\text{V}$ :
+\begin{center}
+\begin{tabular}{cc}
+  $V_{11} = 0{,}5\,\text{V}$ & $\alpha \approx 29°$ \\
+  $V_{11} = 1{,}5\,\text{V}$ & $\alpha \approx 87°$ \\
+  $V_{11} = 3{,}0\,\text{V}$ & $\alpha \approx 174°$ \\
+\end{tabular}
+\end{center}
+\end{tcolorbox}
+
+\section{Tension de sortie du redresseur commandé}
+
+\begin{tcolorbox}[formulabox, title={\faCog~Tension moyenne avec angle de tir $\alpha$}]
+Pour un redresseur triphasé commandé (pont de thyristors à 6 bras), la tension
+moyenne de sortie en fonction de l'angle de tir $\alpha$ est :
+
+\[
+  \boxed{V_{\text{dc}}(\alpha) = \frac{3\sqrt{3}}{\pi}\,\frac{V_m}{2}\cdot\cos\alpha
+         = V_{\text{dc}(0)}\cdot\cos\alpha}
+\]
+
+où $V_{\text{dc}(0)} = \dfrac{3\sqrt{3}}{2\pi}\,V_m \approx 269\,\text{V}$
+est la tension à vide ($\alpha = 0°$) pour $V_{\text{eff}} = 230\,\text{V}$.
+\end{tcolorbox}
+
+\begin{table}[H]
+  \centering
+  \caption{Tension de sortie en fonction de l'angle de tir}
+  \renewcommand{\arraystretch}{1.5}
+  \begin{tabular}{
+    >{\centering\bfseries\color{white}\columncolor{PrimaryBlue}}p{2cm}
+    >{\centering}p{3cm}
+    >{\centering\arraybackslash}p{3cm}}
+    \toprule
+    \rowcolor{PrimaryBlue}
+    \color{white}$\alpha$ & \color{white}$\cos\alpha$ & \color{white}$V_{\text{dc}}$ (V) \\
+    \midrule
+    $0°$   & 1,000 & 269,0 \\
+    \rowcolor{LightBlue}
+    $30°$  & 0,866 & 233,0 \\
+    $60°$  & 0,500 & 134,5 \\
+    \rowcolor{LightBlue}
+    $90°$  & 0,000 & 0,0   \\
+    $120°$ & -0,500 & -134,5 \\
+    \rowcolor{LightBlue}
+    $150°$ & -0,866 & -233,0 \\
+    $180°$ & -1,000 & -269,0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\vspace{0.5cm}
+% Espace réservé pour le graphe Vdc = f(alpha)
+\begin{figure}[H]
+  \centering
+  \begin{tcolorbox}[
+    width=0.85\textwidth,
+    colback=LightGray, colframe=TealAccent,
+    arc=4pt, boxrule=1.2pt, halign=center,
+    height=6cm
+  ]
+    \vspace{2cm}
+    \textit{\color{TealAccent}[Image : Graphe $V_{\text{dc}} = f(\alpha)$ — évolution de la tension de sortie en fonction de l'angle de tir]}
+    \vspace{2cm}
+  \end{tcolorbox}
+  \caption{Caractéristique de réglage $V_{\text{dc}} = f(\alpha)$ du redresseur commandé}
+\end{figure}
+
+\section{Circuit de commande triphasée avec TCA785}
+
+\subsection{Architecture du circuit de commande}
+
+Pour commander un pont triphasé à six thyristors, on utilise \textbf{trois
+circuits TCA785} (un par phase), chacun générant les impulsions de gâchette
+pour le thyristor du groupe supérieur et du groupe inférieur de sa phase.
+
+\begin{tcolorbox}[notebox]
+\textbf{\color{AccentOrange}Architecture :}
+\begin{itemize}[leftmargin=1cm, label=\textcolor{PrimaryBlue}{\faBolt}]
+  \item TCA785 n°1 : synchronisé sur $v_1$ → commande Th1 et Th4
+  \item TCA785 n°2 : synchronisé sur $v_2$ → commande Th3 et Th6
+  \item TCA785 n°3 : synchronisé sur $v_3$ → commande Th5 et Th2
+\end{itemize}
+Les trois circuits partagent la même tension de contrôle $V_{11}$, garantissant
+que tous les thyristors sont amorcés avec le même angle $\alpha$.
+\end{tcolorbox}
+
+\vspace{0.5cm}
+% Espace réservé pour le schéma complet du circuit de commande
+\begin{figure}[H]
+  \centering
+  \begin{tcolorbox}[
+    width=\textwidth,
+    colback=LightGray, colframe=AccentOrange,
+    arc=4pt, boxrule=1.5pt, halign=center,
+    height=8cm
+  ]
+    \vspace{3cm}
+    \textit{\color{AccentOrange}[Image : Schéma complet du circuit de commande triphasé avec 3× TCA785]}
+    \vspace{3cm}
+  \end{tcolorbox}
+  \caption{Circuit de commande triphasé basé sur trois TCA785}
+\end{figure}
+
+\subsection{Calcul des composants R9 et C10}
+
+\begin{tcolorbox}[formulabox, title={\faCog~Dimensionnement du réseau R9-C10}]
+La rampe doit couvrir une demi-période du réseau ($T/2 = 10\,\text{ms}$
+pour $f = 50\,\text{Hz}$) pour permettre un réglage de $\alpha$ de 0° à 180°.
+
+\vspace{0.3cm}
+La pente de la rampe doit satisfaire :
+\[
+  V_{\text{ref}} = I_{\text{rampe}} \cdot \frac{T}{2} \cdot \frac{1}{C_{10}}
+  \quad \Rightarrow \quad
+  R_9 = \frac{V_{\text{ref}} \cdot T}{2 \cdot C_{10} \cdot V_{\text{ref}}}
+  = \frac{T}{2 \cdot C_{10}}
+\]
+
+\textbf{Exemple de dimensionnement} :
+\[
+  C_{10} = 100\,\text{nF}, \quad
+  R_9 = \frac{10\times10^{-3}}{2 \times 100\times10^{-9}}
+      = \frac{10^{-2}}{2\times10^{-7}}
+      = 50\,\text{k}\Omega
+\]
+\end{tcolorbox}
+
+\newpage
+
+%============================================================
+%  CHAPITRE 5 : SIMULATION SOUS PROTEUS
+%============================================================
+\chapter{Simulation du Projet sous Proteus}
+
+\section{Présentation du logiciel Proteus}
+
+\begin{tcolorbox}[defbox, title={\faLaptopCode~Proteus Design Suite}]
+\textbf{Proteus Design Suite} est un logiciel de \textbf{simulation électronique}
+développé par Labcenter Electronics. Il est utilisé pour la \textbf{conception
+et l'analyse des circuits analogiques, numériques et mixtes}.
+
+\vspace{0.3cm}
+Ses principaux modules sont :
+\begin{itemize}[leftmargin=1cm, label=\textcolor{TealAccent}{\faChevronRight}]
+  \item \textbf{ISIS} (Intelligent Schematic Input System) : saisie schématique et simulation ;
+  \item \textbf{ARES} (Advanced Routing and Editing Software) : conception de PCB ;
+  \item \textbf{VSM} (Virtual System Modelling) : simulation de microcontrôleurs.
+\end{itemize}
+\end{tcolorbox}
+
+\subsection{Avantages de Proteus pour l'électronique de puissance}
+
+\begin{itemize}[leftmargin=1.5cm, label=\textcolor{PrimaryBlue}{\faCheckCircle}]
+  \item Bibliothèque riche incluant les thyristors, TCA785, transformateurs, etc.
+  \item Oscilloscope virtuel permettant de visualiser les formes d'onde.
+  \item Simulation des circuits de puissance avec charges réelles (R, RL, RLC).
+  \item Interface intuitive facilitant le débogage des circuits de commande.
+  \item Export des résultats pour analyse approfondie.
+\end{itemize}
+
+\vspace{0.5cm}
+% Espace réservé pour la capture d'écran de l'interface Proteus
+\begin{figure}[H]
+  \centering
+  \begin{tcolorbox}[
+    width=0.9\textwidth,
+    colback=LightGray, colframe=DarkGray,
+    arc=4pt, boxrule=1pt, halign=center,
+    height=6cm
+  ]
+    \vspace{2cm}
+    \textit{\color{DarkGray}[Image : Interface du logiciel Proteus — fenêtre ISIS]}
+    \vspace{2cm}
+  \end{tcolorbox}
+  \caption{Interface du logiciel Proteus Design Suite}
+\end{figure}
+
+\section{Simulation du fonctionnement du TCA785}
+
+\subsection{Schéma de simulation}
+
+Le circuit de simulation sous Proteus comprend :
+\begin{itemize}[leftmargin=1.5cm, label=\textcolor{AccentOrange}{\faChevronRight}]
+  \item une source de tension sinusoïdale triphasée ($V_{\text{eff}} = 230\,\text{V}$, $f = 50\,\text{Hz}$) ;
+  \item trois circuits intégrés TCA785 (un par phase) ;
+  \item un pont de six thyristors (SCR) ;
+  \item une charge RL représentative ;
+  \item un oscilloscope virtuel à 4 voies pour l'observation des signaux.
+\end{itemize}
+
+\vspace{0.5cm}
+% Espace réservé pour le schéma complet sous Proteus
+\begin{figure}[H]
+  \centering
+  \begin{tcolorbox}[
+    width=\textwidth,
+    colback=LightGray, colframe=AccentOrange,
+    arc=4pt, boxrule=1.5pt, halign=center,
+    height=8cm
+  ]
+    \vspace{3cm}
+    \textit{\color{AccentOrange}[Image : Schéma complet du circuit simulé sous Proteus ISIS]}
+    \vspace{3cm}
+  \end{tcolorbox}
+  \caption{Schéma de simulation du redresseur triphasé commandé sous Proteus}
+\end{figure}
+
+\subsection{Résultats — Signaux internes du TCA785}
+
+Les observations à l'oscilloscope sur les signaux internes du TCA785 permettent
+de valider le bon fonctionnement du circuit de commande.
+
+\vspace{0.5cm}
+% Espace réservé pour les résultats oscilloscope — signaux TCA785
+\begin{figure}[H]
+  \centering
+  \begin{tcolorbox}[
+    width=\textwidth,
+    colback=LightGray, colframe=MidBlue,
+    arc=4pt, boxrule=1.2pt, halign=center,
+    height=7cm
+  ]
+    \vspace{2.5cm}
+    \textit{\color{MidBlue}[Image : Oscilloscope Proteus — Tensions de synchronisation, de rampe et impulsions de gâchette Q1, Q2]}
+    \vspace{2.5cm}
+  \end{tcolorbox}
+  \caption{Signaux internes du TCA785 observés sous Proteus}
+\end{figure}
+
+\vspace{0.5cm}
+% Espace réservé pour un second résultat de simulation
+\begin{figure}[H]
+  \centering
+  \begin{tcolorbox}[
+    width=\textwidth,
+    colback=LightGray, colframe=MidBlue,
+    arc=4pt, boxrule=1.2pt, halign=center,
+    height=7cm
+  ]
+    \vspace{2.5cm}
+    \textit{\color{MidBlue}[Image : Oscilloscope Proteus — Tension de sortie redressée $V_s$ pour différentes valeurs de $\alpha$]}
+    \vspace{2.5cm}
+  \end{tcolorbox}
+  \caption{Tension de sortie du redresseur commandé pour différents angles $\alpha$}
+\end{figure}
+
+\subsection{Validation des résultats}
+
+\begin{table}[H]
+  \centering
+  \caption{Comparaison valeurs théoriques et simulées}
+  \renewcommand{\arraystretch}{1.5}
+  \begin{tabular}{
+    >{\centering\bfseries\color{white}\columncolor{PrimaryBlue}}p{2cm}
+    >{\centering}p{3.5cm}
+    >{\centering}p{3.5cm}
+    >{\centering\arraybackslash}p{3cm}}
+    \toprule
+    \rowcolor{PrimaryBlue}
+    \color{white}$\alpha$ & \color{white}$V_{\text{dc}}$ théorique & \color{white}$V_{\text{dc}}$ Proteus & \color{white}Écart \\
+    \midrule
+    $0°$  & 269,0 V & [à compléter] & [à calculer] \\
+    \rowcolor{LightBlue}
+    $30°$ & 233,0 V & [à compléter] & [à calculer] \\
+    $60°$ & 134,5 V & [à compléter] & [à calculer] \\
+    \rowcolor{LightBlue}
+    $90°$ & 0,0 V   & [à compléter] & [à calculer] \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{tcolorbox}[notebox]
+\textbf{\color{AccentOrange}Note :} Les colonnes marquées \textit{[à compléter]}
+seront renseignées après la finalisation complète de la simulation sous Proteus
+dans le cadre du troisième point de situation.
+\end{tcolorbox}
+
+\section{Avancement et travaux restants}
+
+\begin{table}[H]
+  \centering
+  \caption{État d'avancement du projet}
+  \renewcommand{\arraystretch}{1.6}
+  \begin{tabularx}{\textwidth}{
+    >{\bfseries\color{PrimaryBlue}}X
+    >{\centering\arraybackslash}p{3cm}}
+    \toprule
+    \rowcolor{PrimaryBlue}
+    \color{white}Tâche & \color{white}Statut \\
+    \midrule
+    Rappels théoriques (convertisseurs, semi-conducteurs)
+      & \textcolor{GreenOk}{\bfseries\faCheckCircle~Terminé} \\
+    \rowcolor{LightBlue}
+    Étude du redresseur triphasé non commandé
+      & \textcolor{GreenOk}{\bfseries\faCheckCircle~Terminé} \\
+    Simulation PSIM — redresseur non commandé
+      & \textcolor{GreenOk}{\bfseries\faCheckCircle~Terminé} \\
+    \rowcolor{LightBlue}
+    Étude du TCA785 (définition, brochage, principe)
+      & \textcolor{GreenOk}{\bfseries\faCheckCircle~Terminé} \\
+    Simulation Proteus — TCA785 seul
+      & \textcolor{GreenOk}{\bfseries\faCheckCircle~Terminé} \\
+    \rowcolor{LightBlue}
+    Simulation Proteus — circuit complet commandé
+      & \textcolor{AccentOrange}{\bfseries\faHourglassHalf~En cours} \\
+    Validation et rapport final
+      & \textcolor{RedAlert}{\bfseries\faTimes~À accomplir} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\newpage
+
+%============================================================
+%  CHAPITRE 6 : CONCLUSION
+%============================================================
+\chapter{Conclusion et Perspectives}
+
+\section{Bilan des travaux effectués}
+
+\begin{tcolorbox}[defbox, title={\faFlagCheckered~Bilan}]
+Ce deuxième point de situation a permis de consolider les acquis théoriques et
+d'avancer significativement dans la réalisation du projet.
+
+\vspace{0.3cm}
+\textbf{Axe 1 \& 2 — Bases théoriques et redresseur non commandé :}
+Les deux premiers axes nous ont permis d'acquérir les bases théoriques et de
+comprendre le fonctionnement du \textbf{redresseur triphasé non commandé},
+validé par simulation sous PSIM. Les calculs théoriques (tension moyenne,
+valeur efficace, taux d'ondulation) ont été confirmés par la simulation.
+
+\vspace{0.3cm}
+\textbf{Axe 3 \& 4 — TCA785 et redresseur commandé :}
+Au cours de ce deuxième point de situation, nous avons abordé l'étude du
+\textbf{redresseur triphasé commandé} à l'aide du circuit \textbf{TCA785},
+ainsi que sa validation partielle par simulation sous Proteus.
+\end{tcolorbox}
+
+\section{Points clés du TCA785}
+
+\begin{itemize}[leftmargin=1.5cm, label=\textcolor{PrimaryBlue}{\faCheckCircle}]
+  \item Le TCA785 simplifie considérablement la commande des thyristors en
+        intégrant tous les blocs nécessaires (synchronisation, rampe, comparateur,
+        générateur d'impulsions).
+  \item L'angle de tir $\alpha$ est contrôlé par une simple tension continue
+        $V_{11}$, ce qui permet une commande analogique facile à intégrer
+        dans une boucle de régulation.
+  \item La synchronisation automatique avec le réseau garantit la robustesse
+        du système vis-à-vis des variations de fréquence.
+\end{itemize}
+
+\section{Perspectives}
+
+\begin{tcolorbox}[notebox]
+\textbf{\color{AccentOrange}Travaux restants :}
+
+Il reste à \textbf{valider la simulation complète} du projet sous Proteus,
+notamment :
+\begin{enumerate}[leftmargin=1.5cm, label=\textcolor{AccentOrange}{\textbf{\arabic*.}}]
+  \item Finir le câblage complet du pont triphasé à six thyristors sous Proteus.
+  \item Vérifier les formes d'onde de sortie pour plusieurs valeurs de $\alpha$.
+  \item Comparer les résultats simulés avec les valeurs théoriques calculées.
+  \item Rédiger le rapport final avec l'ensemble des résultats.
+\end{enumerate}
+\end{tcolorbox}
+
+\vspace{0.5cm}
+\begin{tcolorbox}[resultbox, title={\faLightbulb~Apports du projet}]
+Ce projet illustre parfaitement comment les \textbf{circuits intégrés spécialisés}
+(comme le TCA785) permettent de simplifier la commande des convertisseurs de
+puissance, tout en garantissant une \textbf{synchronisation précise} avec le
+réseau électrique.
+
+\vspace{0.3cm}
+La maîtrise de l'angle de tir $\alpha$ est la clé du contrôle de la puissance
+dans les applications industrielles modernes.
+\end{tcolorbox}
+
+\newpage
+
+%============================================================
+%  BIBLIOGRAPHIE
+%============================================================
+\chapter*{Bibliographie et Références}
+\addcontentsline{toc}{chapter}{Bibliographie et Références}
+
+\begin{enumerate}[leftmargin=1.5cm, label=\textcolor{PrimaryBlue}{[\textbf{\arabic*}]}]
+
+  \item \textbf{Guy Séguier, Francis Labrique}, \textit{Les convertisseurs de l'électronique
+        de puissance — Tome 1 : La conversion AC/DC},
+        Lavoisier, 4\textsuperscript{ème} édition, 2004.
+
+  \item \textbf{Robert Bausière, Francis Labrique, Guy Séguier},
+        \textit{Les convertisseurs de l'électronique de puissance — Tome 4 :
+        La conversion continu-alternatif}, Lavoisier, 1995.
+
+  \item \textbf{Siemens AG}, \textit{TCA785 — Phase Control IC Datasheet},
+        Siemens Semiconductor Group, Munich, 1997.
+
+  \item \textbf{Rashid M. H.}, \textit{Power Electronics Handbook — Devices,
+        Circuits and Applications}, Academic Press / Elsevier,
+        3\textsuperscript{rd} Edition, 2011.
+
+  \item \textbf{Mohan N., Undeland T. M., Robbins W. P.},
+        \textit{Power Electronics: Converters, Applications, and Design},
+        John Wiley \& Sons, 3\textsuperscript{rd} Edition, 2003.
+
+  \item \textbf{Labcenter Electronics}, \textit{Proteus 8 Professional — Manuel
+        utilisateur ISIS}, \url{https://www.labcenter.com}, 2023.
+
+  \item \textbf{Documentation Proteus}, \textit{Simulation de circuits de puissance
+        avec thyristors sous ISIS}, Labcenter Electronics, 2022.
+
+  \item \textbf{Prof. SEKKAKI}, \textit{Supports de cours — Électronique de
+        puissance}, Département de Génie Électrique, 2024--2025.
+
+\end{enumerate}
+
+\vspace{1cm}
+
+\begin{tcolorbox}[notebox]
+\textbf{\color{AccentOrange}Note :} Les références bibliographiques seront
+complétées et mises à jour dans le rapport final selon les sources effectivement
+consultées.
+\end{tcolorbox}
+
+\newpage
+
+%============================================================
+%  ANNEXES
+%============================================================
+\appendix
+\chapter{Annexe A — Datasheet TCA785 (Extrait)}
+
+\begin{tcolorbox}[defbox, title={\faFileAlt~Extrait Datasheet}]
+Cette annexe présente les informations techniques essentielles extraites de la
+datasheet officielle du TCA785 (Siemens / Infineon).
+\end{tcolorbox}
+
+\vspace{0.5cm}
+% Espace réservé pour la datasheet
+\begin{figure}[H]
+  \centering
+  \begin{tcolorbox}[
+    width=\textwidth,
+    colback=LightGray, colframe=DarkGray,
+    arc=4pt, boxrule=1pt, halign=center,
+    height=10cm
+  ]
+    \vspace{4cm}
+    \textit{\color{DarkGray}[Image : Page 1 de la datasheet officielle du TCA785 — Siemens]}
+    \vspace{4cm}
+  \end{tcolorbox}
+  \caption{Extrait de la datasheet du TCA785}
+\end{figure}
+
+\chapter{Annexe B — Schémas Complets de Simulation}
+
+\vspace{0.5cm}
+% Espace réservé pour les schémas Proteus complets
+\begin{figure}[H]
+  \centering
+  \begin{tcolorbox}[
+    width=\textwidth,
+    colback=LightGray, colframe=TealAccent,
+    arc=4pt, boxrule=1pt, halign=center,
+    height=10cm
+  ]
+    \vspace{4cm}
+    \textit{\color{TealAccent}[Image : Schéma complet A3 du redresseur triphasé commandé sous Proteus]}
+    \vspace{4cm}
+  \end{tcolorbox}
+  \caption{Schéma complet du circuit de simulation sous Proteus (format A3)}
+\end{figure}
+
+\chapter{Annexe C — Récapitulatif des Formules}
+
+\begin{table}[H]
+  \centering
+  \caption{Récapitulatif des formules importantes}
+  \renewcommand{\arraystretch}{1.8}
+  \begin{tabularx}{\textwidth}{
+    >{\bfseries\color{PrimaryBlue}}p{5cm}
+    X}
+    \toprule
+    \rowcolor{PrimaryBlue}
+    \color{white}Grandeur & \color{white}Expression \\
+    \midrule
+    Tension de phase crête
+      & $V_m = \sqrt{2}\,V_{\text{eff}}$ \\
+    \rowcolor{LightBlue}
+    Tension de ligne crête
+      & $V_{m,\text{ligne}} = \sqrt{3}\,V_m = \sqrt{6}\,V_{\text{eff}}$ \\
+    $V_{\text{dc}}$ non commandé
+      & $V_{\text{dc}} = \dfrac{3\sqrt{3}}{2\pi}\,V_m \approx 0{,}827\,V_m$ \\
+    \rowcolor{LightBlue}
+    $V_{\text{dc}}$ commandé
+      & $V_{\text{dc}}(\alpha) = \dfrac{3\sqrt{3}}{2\pi}\,V_m\cos\alpha$ \\
+    Valeur efficace $V_{\text{eff, sortie}}$
+      & $V_{\text{eff}} \approx 0{,}9558\,V_m$ \\
+    \rowcolor{LightBlue}
+    Taux d'ondulation
+      & $\tau = \sqrt{\left(\dfrac{V_{\text{eff}}}{V_{\text{dc}}}\right)^2 - 1} \approx 4{,}2\,\%$ \\
+    Angle de tir (TCA785)
+      & $\alpha = \dfrac{180° \cdot V_{11}}{V_{\text{ref}}}$ \\
+    \rowcolor{LightBlue}
+    Constante de rampe
+      & $R_9 = \dfrac{T}{2 \cdot C_{10}}$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+%============================================================
+%  FIN DU DOCUMENT
+%============================================================
+\end{document}
